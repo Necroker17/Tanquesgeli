@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geli — Oportunidades de Anuncios: Lavado de Tanques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#00AAE6; --blue-dark:#0089BD; --green:#8DC63F; --green-dark:#6FA82E;
+    --teal:#3DB6A8; --ink:#14282A; --ink-soft:#46615C; --bg:#F6FBF9; --white:#FFFFFF;
+    --gray-300:#DCEAE5; --coral:#E2572B; --coral-100:#FBE6DC; --amber:#D69A33; --amber-100:#FAF0DC;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6;}
+  h1,h2,h3,.display{font-family:'Fredoka',sans-serif;letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--gray-300);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;}
+  nav .brand{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--blue-dark);}
+  nav .links{display:flex;gap:4px;flex-wrap:wrap;}
+  nav .links a{font-size:13px;font-weight:600;color:var(--ink-soft);text-decoration:none;padding:7px 12px;border-radius:20px;transition:background .15s,color .15s;white-space:nowrap;}
+  nav .links a:hover{background:var(--gray-300);color:var(--ink);}
+
+  .hero{background:linear-gradient(135deg,var(--blue) 0%,var(--teal) 55%,var(--green) 100%);padding:52px 0 56px;color:white;}
+  .hero .eyebrow{text-transform:uppercase;font-size:12px;letter-spacing:0.14em;font-weight:600;opacity:0.9;margin-bottom:12px;}
+  .hero h1{font-size:34px;font-weight:600;margin:0 0 12px;line-height:1.18;max-width:22ch;}
+  .hero p{font-size:15.5px;max-width:66ch;opacity:0.96;line-height:1.6;margin:0;}
+  .hero .pills{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+  .hero .pill{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.4);padding:6px 13px;border-radius:20px;font-size:12.5px;font-weight:600;}
+  .scope-note{background:rgba(0,0,0,0.16);border-radius:12px;padding:14px 18px;margin-top:22px;font-size:13.5px;line-height:1.55;max-width:70ch;}
+
+  section{padding:52px 0;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap;}
+  .sec-num{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--blue-dark);font-weight:600;}
+  .sec-head h2{font-size:25px;margin:0;font-weight:600;}
+  .sec-sub{color:var(--ink-soft);font-size:14.5px;margin:8px 0 26px;max-width:72ch;line-height:1.6;}
+
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:8px;}
+  .kpi{background:var(--white);border:1px solid var(--gray-300);border-radius:var(--radius);padding:16px 16px;}
+  .kpi .num{font-family:'IBM Plex Mono',monospace;font-size:21px;font-weight:600;color:var(--blue-dark);}
+  .kpi .lbl{font-size:11.5px;color:var(--ink-soft);margin-top:5px;line-height:1.4;}
+  .sources{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;}
+  .source-tag{padding:7px 14px;border-radius:20px;border:1px solid var(--gray-300);font-size:12.5px;background:var(--white);}
+  .source-ok{border-color:var(--blue);color:var(--blue-dark);}
+  .source-na{color:var(--ink-soft);}
+  .mode-badge{display:inline-block;margin-top:4px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;background:var(--amber);color:white;}
+
+  #publico{background:var(--white);}
+  .persona-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .persona{background:var(--bg);border:1px solid var(--gray-300);border-radius:var(--radius);padding:22px 24px;}
+  .persona .tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;padding:4px 10px;border-radius:6px;color:white;margin-bottom:10px;}
+  .persona.a .tag{background:var(--blue);}
+  .persona.b .tag{background:var(--teal);}
+  .persona h4{font-size:16.5px;margin:0 0 10px;}
+  .persona dl{margin:0;}
+  .persona dt{font-size:11px;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:var(--ink-soft);margin-top:12px;}
+  .persona dd{margin:4px 0 0;font-size:13.8px;line-height:1.5;}
+
+  .hot-audience{background:linear-gradient(120deg,var(--green-dark),var(--teal));color:white;border-radius:var(--radius);padding:22px 26px;margin-top:20px;}
+  .hot-audience h4{color:white;font-size:16px;margin:0 0 8px;}
+  .hot-audience p{font-size:14px;margin:0;line-height:1.6;opacity:0.96;}
+
+  #problema{background:var(--bg);}
+  .finding-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .finding{background:var(--white);border:1px solid var(--gray-300);border-left:4px solid var(--coral);border-radius:12px;padding:18px 20px;}
+  .finding h4{margin:0 0 8px;font-size:14px;font-weight:700;line-height:1.35;}
+  .finding p{margin:0;font-size:12.8px;color:var(--ink-soft);line-height:1.55;}
+  .finding .src{display:block;margin-top:10px;font-size:11px;color:var(--blue-dark);font-weight:600;}
+
+  #diferenciales{background:var(--white);}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th,td{padding:11px 12px;border-bottom:1px solid var(--gray-300);text-align:left;}
+  thead th{background:var(--bg);font-size:11.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);font-weight:700;}
+  td.center,th.center{text-align:center;}
+  .ok{color:var(--green-dark);font-weight:700;}
+  .no{color:var(--ink-soft);opacity:0.5;}
+  .unico{background:var(--amber-100);border:1px solid var(--amber);border-radius:10px;padding:16px 18px;margin-top:18px;font-size:13.5px;line-height:1.6;}
+  .unico strong{color:var(--amber);}
+
+  #objeciones{background:var(--bg);}
+  .obj-list{display:flex;flex-direction:column;gap:12px;}
+  .obj{background:var(--white);border:1px solid var(--gray-300);border-radius:12px;padding:16px 20px;display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;}
+  .obj .n{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--coral);font-size:15px;}
+  .obj h4{margin:0 0 5px;font-size:14px;}
+  .obj p{margin:0;font-size:13px;color:var(--ink-soft);line-height:1.5;}
+  .obj .fix{margin-top:6px;font-size:12.5px;color:var(--green-dark);font-weight:600;}
+
+  #anuncios{background:var(--white);}
+  .ads-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .ad-card{border:1px solid var(--gray-300);border-radius:var(--radius);padding:22px;background:var(--bg);}
+  .ad-label{font-size:11px;font-weight:700;color:var(--blue-dark);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;}
+  .ad-headline{font-size:16.5px;font-weight:700;margin-bottom:12px;line-height:1.35;font-family:'Fredoka',sans-serif;}
+  .ad-body{font-size:13px;line-height:1.6;color:var(--ink-soft);}
+  .ad-cta{display:inline-block;margin-top:14px;padding:9px 16px;background:var(--green-dark);color:white;border-radius:8px;font-size:12.5px;font-weight:600;}
+  .ad-note{margin-top:14px;font-size:11.5px;color:var(--coral);font-style:italic;}
+
+  #audiencia{background:var(--bg);}
+  #hooks{background:var(--white);}
+  .hook-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .hook{border:1px solid var(--gray-300);border-radius:12px;padding:16px 18px;background:var(--bg);}
+  .hook .principio{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--teal);margin-bottom:6px;}
+  .hook p{margin:0;font-size:13.8px;font-weight:600;line-height:1.4;}
+
+  #parrilla{background:var(--bg);}
+  .fase0{background:linear-gradient(120deg,var(--blue-dark),var(--blue));color:white;border-radius:var(--radius);padding:22px 26px;margin-bottom:28px;}
+  .fase0 h4{color:white;margin:0 0 8px;font-size:16px;}
+  .fase0 p{margin:0;font-size:13.8px;opacity:0.95;line-height:1.6;}
+  .funnel-block{margin-bottom:26px;}
+  .funnel-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .funnel-dot{width:10px;height:10px;border-radius:50%;}
+  .funnel-hd h4{font-size:15px;margin:0;}
+  .content-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .card{background:var(--white);border:1px solid var(--gray-300);border-radius:12px;padding:15px 16px;}
+  .card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;gap:6px;}
+  .card .chtag{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;padding:3px 8px;border-radius:6px;color:white;white-space:nowrap;}
+  .chtag.pago{background:var(--coral);}
+  .chtag.organico{background:var(--green-dark);}
+  .card .fmt{font-size:10.5px;color:var(--ink-soft);border:1px solid var(--gray-300);padding:3px 8px;border-radius:6px;white-space:nowrap;}
+  .card .idea{font-size:12.8px;line-height:1.45;color:var(--ink);}
+  .card .hookref{margin-top:8px;font-size:10.5px;color:var(--teal);font-weight:600;}
+
+  .note-box{background:var(--amber-100);border-left:4px solid var(--amber);border-radius:12px;padding:16px 20px;margin-top:24px;font-size:13px;color:#5A4520;line-height:1.55;}
+  .tip-box{background:#EAF6FB;border-left:4px solid var(--blue);border-radius:12px;padding:16px 20px;margin-top:16px;font-size:13px;line-height:1.55;}
+
+  footer{padding:34px 0;text-align:center;color:var(--ink-soft);font-size:12px;background:var(--white);border-top:1px solid var(--gray-300);}
+
+  @media(max-width:980px){
+    .kpi-grid,.finding-row,.persona-grid,.ads-grid,.hook-grid{grid-template-columns:1fr 1fr;}
+    .content-grid{grid-template-columns:1fr 1fr;}
+    nav .links{display:none;}
+    .hero h1{font-size:27px;}
+  }
+  @media(max-width:600px){
+    .kpi-grid,.finding-row,.persona-grid,.ads-grid,.hook-grid,.content-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Geli · Lavado de Tanques</div>
+    <div class="links">
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#publico">Público</a>
+      <a href="#problema">Problema</a>
+      <a href="#diferenciales">Diferenciales</a>
+      <a href="#objeciones">Objeciones</a>
+      <a href="#anuncios">Anuncios</a>
+      <a href="#parrilla">Parrilla</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">7 Maletas + Parrilla de Contenido · Modo alternativo (sin Chrome)</div>
+    <h1>Oportunidades de anuncios para Lavado de Tanques</h1>
+    <p>Investigación enfocada exclusivamente en el servicio de lavado de tanques: tu propia web, 6 competidores reales en Cali, la normativa exacta y los patrones de objeción del mercado. El resultado son 3 anuncios listos para usar y una parrilla de contenido — pagado y orgánico — solo para captar clientes de este servicio.</p>
+    <div class="scope-note">⚠️ <strong>Alcance deliberado:</strong> este documento NO cubre control de plagas, aseo PH ni los otros servicios de Geli. Es información ya trabajada en el Bloque 1 y el plan de trabajo general — aquí solo se profundiza en lavado de tanques, tal como se pidió.</div>
+    <div class="pills">
+      <span class="pill">6 competidores investigados</span>
+      <span class="pill">Normativa Cali confirmada</span>
+      <span class="pill">3 anuncios + parrilla lista</span>
+    </div>
+  </div>
+</div>
+
+<!-- DIAGNÓSTICO -->
+<section id="diagnostico">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">00</span><h2>Resumen de la investigación</h2></div>
+    <p class="sec-sub">Sin Claude en Chrome disponible en esta sesión, la investigación se hizo en modo alternativo: búsquedas web + lectura directa de páginas. Esto cubre bien sitios y normativa; lo único que queda pendiente es navegar Facebook Ads Library de forma interactiva.</p>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="num mono">2</div><div class="lbl">Páginas propias analizadas (lavado-de-tanque + aseo PH)</div></div>
+      <div class="kpi"><div class="num mono">6</div><div class="lbl">Competidores directos en Cali investigados</div></div>
+      <div class="kpi"><div class="num mono">3</div><div class="lbl">Normas legales confirmadas (1575/2007, 2115/2007, Circular Cali 2014)</div></div>
+      <div class="kpi"><div class="num mono">9+</div><div class="lbl">Fuentes de mercado sobre frecuencia y señales de alerta</div></div>
+    </div>
+    <div class="sources">
+      <span class="source-tag source-ok">✅ Web propia (grupogelisas.com)</span>
+      <span class="source-tag source-ok">✅ 4.6★ Google (10 reseñas) — dato interno ya conocido</span>
+      <span class="source-tag source-ok">✅ Instagram/Facebook propios</span>
+      <span class="source-tag source-ok">✅ 6 competidores Cali</span>
+      <span class="source-tag source-ok">✅ Normativa nacional + municipal</span>
+      <span class="source-tag source-na">❌ Facebook Ads Library — requiere Chrome interactivo</span>
+    </div>
+    <span class="mode-badge">Modo alternativo</span>
+  </div>
+</section>
+
+<!-- MALETA 1: PÚBLICO -->
+<section id="publico">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">Maleta 1</span><h2>A quién le hablan los anuncios</h2></div>
+    <p class="sec-sub">Este servicio es B2B2C: el comprador que decide y firma casi nunca es quien más sufre el problema. Los anuncios necesitan dos ángulos distintos, no uno solo.</p>
+
+    <div class="persona-grid">
+      <div class="persona a">
+        <div class="tag">Comprador / decisor</div>
+        <h4>Administrador de propiedad horizontal</h4>
+        <dl>
+          <dt>Situación</dt><dd>Responsable legal directo de la calidad del agua del conjunto (Art. 10, Decreto 1575 de 2007). Gestiona presupuesto, proveedores y rinde cuentas al consejo.</dd>
+          <dt>Problema</dt><dd>No tiene certeza de cuándo fue el último lavado ni si el conjunto cumple la periodicidad exacta que aplica en Cali.</dd>
+          <dt>Miedo</dt><dd>Una inspección de la Secretaría de Salud, una queja formal de un residente, o quedar señalado personalmente si algo sale mal.</dd>
+          <dt>Motivación</dt><dd>Tener el papeleo en regla sin fricción, y un proveedor que no le genere quejas ni sorpresas de última hora.</dd>
+        </dl>
+      </div>
+      <div class="persona b">
+        <div class="tag">Influenciador / afectado directo</div>
+        <h4>Propietario o miembro del consejo</h4>
+        <dl>
+          <dt>Situación</dt><dd>Vive en el conjunto, paga la cuota de administración, y es quien realmente consume el agua del tanque junto a su familia.</dd>
+          <dt>Problema</dt><dd>No sabe cuándo se lavó el tanque la última vez ni tiene forma fácil de comprobarlo.</dd>
+          <dt>Miedo</dt><dd>Que su familia se enferme por agua contaminada sin ninguna señal visible de advertencia.</dd>
+          <dt>Motivación</dt><dd>Tranquilidad real, y sentir que la administración de su conjunto es diligente con algo tan básico como el agua.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="hot-audience">
+      <h4>🔥 La audiencia más caliente no es de pauta fría</h4>
+      <p>Antes de invertir en anuncios a desconocidos, Geli ya tiene 47 clientes activos a los que nunca se les ha ofrecido lavado de tanques de forma sistemática, más las bases de datos de administradores de PH que Marlen ya tiene por su contacto bancario. Esa es la audiencia #1 — se activa por WhatsApp/llamada, no por Meta Ads. Ver Fase 0 en la parrilla más abajo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MALETA 2: PROBLEMA -->
+<section id="problema">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">Maleta 2</span><h2>El problema real (con evidencia, no suposición)</h2></div>
+    <p class="sec-sub">Patrón repetido en 3+ fuentes independientes de guías de mantenimiento de tanques (Argentina, España, Costa Rica y Colombia coinciden en lo mismo) — la gente no distingue entre "agua que se ve limpia" y "tanque que está limpio".</p>
+    <div class="finding-row">
+      <div class="finding">
+        <h4>① El agua puede verse clara y el tanque estar contaminado igual</h4>
+        <p>Los análisis de agua son "una foto" de un momento puntual; no detectan sedimentos acumulados en el fondo ni el biofilm bacteriano en las paredes del tanque. La falsa sensación de seguridad es el obstáculo #1 para que alguien agende el servicio sin que se lo recuerden.</p>
+        <span class="src">Fuente: dekliner.com.ar, laleal.com.ar, Cruz Roja Argentina — patrón en 3+ guías</span>
+      </div>
+      <div class="finding">
+        <h4>② Confusión real sobre la periodicidad exacta</h4>
+        <p>El Decreto 1575 de 2007 (nacional) dice cada 6 meses. En Santiago de Cali rige además la Circular 4145.0.21.0382 de 2014 de la Secretaría de Salud Pública Municipal, que exige cada 4 meses para edificios y empresas. La mayoría de administradores no conoce esta diferencia — y varios competidores tampoco la comunican con precisión.</p>
+        <span class="src">Fuente: aqualimpiatanques.com, veringenieriasas.com, funcionpublica.gov.co (Decreto 1575/2007)</span>
+      </div>
+      <div class="finding">
+        <h4>③ El administrador es responsable legal directo — y muchos no lo saben</h4>
+        <p>La obligación de lavar y desinfectar el tanque recae explícitamente sobre "los responsables del mantenimiento y conservación locativa" del edificio — es decir, el administrador. No es solo un trámite: es una responsabilidad legal personal.</p>
+        <span class="src">Fuente: Art. 10, Decreto 1575 de 2007; contodapropiedad.com</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MALETA 4: DIFERENCIALES -->
+<section id="diferenciales">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">Maleta 4</span><h2>Diferenciales vs. 6 competidores reales de Cali</h2></div>
+    <p class="sec-sub">Competidores investigados: VER Ingeniería SAS, Siamco Ingeniería, Tank Care S.A.S, Aqualimpia, Palmera Junior (nacional), Ecoresiduos Nacionales.</p>
+    <table>
+      <thead>
+        <tr><th>Diferencial</th><th class="center">Geli</th><th class="center">VER Ing.</th><th class="center">Siamco</th><th class="center">Tank Care</th><th class="center">Aqualimpia</th><th class="center">Palmera Jr.</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Certificado ante Secretaría de Salud de Cali</td><td class="center ok">✅</td><td class="center ok">✅</td><td class="center ok">✅</td><td class="center ok">✅</td><td class="center ok">✅</td><td class="center ok">✅</td></tr>
+        <tr><td>Informe fotográfico antes / después</td><td class="center ok">✅</td><td class="center no">?</td><td class="center ok">✅</td><td class="center no">?</td><td class="center no">?</td><td class="center no">?</td></tr>
+        <tr><td>Análisis de laboratorio fisicoquímico/microbiológico incluido</td><td class="center no">No confirmado</td><td class="center no">?</td><td class="center ok">✅</td><td class="center ok">✅</td><td class="center no">?</td><td class="center ok">✅</td></tr>
+        <tr><td>Precio transparente "sin cargos ocultos" explícito</td><td class="center no">No lo dice</td><td class="center ok">✅</td><td class="center no">?</td><td class="center no">?</td><td class="center no">?</td><td class="center no">?</td></tr>
+        <tr><td>Cobertura nacional (más allá de Cali)</td><td class="center no">Solo Cali</td><td class="center no">Solo Cali</td><td class="center no">Solo Cali</td><td class="center no">Solo Cali</td><td class="center no">Solo Cali</td><td class="center ok">✅ 20+ deptos</td></tr>
+        <tr><td>Equipo mayoritariamente femenino / impacto social visible</td><td class="center ok">🔥 80%</td><td class="center no">—</td><td class="center no">—</td><td class="center no">—</td><td class="center no">—</td><td class="center no">—</td></tr>
+        <tr><td>Certificación ambiental / carbono neutro en curso</td><td class="center ok">🔥 Huella Verde</td><td class="center no">—</td><td class="center no">—</td><td class="center no">—</td><td class="center no">—</td><td class="center no">—</td></tr>
+      </tbody>
+    </table>
+    <div class="unico">
+      🔥 <strong>El diferencial menos saturado y más fuerte de Geli:</strong> ninguno de los 6 competidores investigados menciona la composición de su equipo ni un ángulo de impacto social. "Certificado ante Secretaría de Salud" está 100% saturado — decirlo en un anuncio no diferencia a Geli de nadie. El 80% de equipo femenino + el proceso hacia Huella Verde sí es terreno completamente propio en este nicho específico en Cali.
+    </div>
+    <div class="tip-box">
+      💡 Brecha real detectada: Geli no confirma en su web tener análisis de laboratorio adjunto al certificado, y varios competidores fuertes (Siamco, Tank Care, Palmera Junior) sí lo ofrecen. Si Geli ya lo hace mencionar esto explícitamente en la página; si no, evaluar sumarlo como upsell para clientes PH grandes (alinea con el objetivo de venderle a conjuntos del Cuadrante 4).
+    </div>
+  </div>
+</section>
+
+<!-- MALETA 6: OBJECIONES -->
+<section id="objeciones">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">Maleta 6</span><h2>Objeciones reales del mercado</h2></div>
+    <p class="sec-sub">La objeción principal (según frecuencia en fuentes + lo que resuelven mejor los competidores exitosos): la gente pospone el lavado porque no ve urgencia visible y le preocupa la molestia operativa de cortar el agua.</p>
+    <div class="obj-list">
+      <div class="obj">
+        <div class="n">01</div>
+        <div><h4>"El agua se ve bien, seguro no hace falta todavía"</h4><p>La objeción #1. Nace de la falsa sensación de seguridad que ya vimos en Maleta 2.</p><div class="fix">Cómo resolverla: mostrar el antes/después real del fondo del tanque — la evidencia visual desmiente la creencia sin necesidad de argumentar.</div></div>
+      </div>
+      <div class="obj">
+        <div class="n">02</div>
+        <div><h4>"¿Y si nos deja sin agua medio día?"</h4><p>Objeción operativa típica en PH. Todos los competidores que la resuelven en su FAQ dicen que el servicio dura entre 2 y 4 horas.</p><div class="fix">Cómo resolverla: comunicar explícitamente la duración (~2 horas para Geli) y que se agenda en horario de bajo consumo.</div></div>
+      </div>
+      <div class="obj">
+        <div class="n">03</div>
+        <div><h4>"Nos van a cobrar más de lo que cotizaron"</h4><p>Solo VER Ingeniería la resuelve explícitamente en su web ("presupuesto detallado sin cargos ocultos") — el resto no lo menciona, lo cual sugiere que es un miedo latente sin resolver en la categoría.</p><div class="fix">Cómo resolverla: Geli puede diferenciarse siendo el primero en decirlo con esas palabras exactas.</div></div>
+      </div>
+      <div class="obj">
+        <div class="n">04</div>
+        <div><h4>"No sé si de verdad nos toca cada 4 meses o cada 6"</h4><p>Confusión real y documentada entre la norma nacional (6 meses) y la circular específica de Cali (4 meses para edificios).</p><div class="fix">Cómo resolverla: ser la empresa que explica la diferencia con claridad — posiciona a Geli como el experto, no solo el ejecutor.</div></div>
+      </div>
+      <div class="obj">
+        <div class="n">05</div>
+        <div><h4>"Todos dicen estar certificados, ¿por qué Geli y no otro?"</h4><p>Saturación total del mensaje "certificado por Secretaría de Salud" — ya no diferencia a nadie.</p><div class="fix">Cómo resolverla: no competir en ese terreno. Competir en el terreno que nadie más ocupa — ver Maleta 4.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANUNCIOS -->
+<section id="anuncios">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">Listos para usar</span><h2>3 anuncios generados con datos reales</h2></div>
+    <p class="sec-sub">Nota de honestidad: Geli no tiene hoy un testimonio textual con nombre específico sobre lavado de tanques (el que existe en su web es genérico, sin nombre ni foto). Por eso el Anuncio 3 usa la calificación real de Google (4.6★) en vez de inventar una cita — conseguir 3-5 testimonios con nombre para este servicio específico queda como tarea pendiente, no como dato ya resuelto.</p>
+    <div class="ads-grid">
+      <div class="ad-card">
+        <div class="ad-label">Anuncio 1 — Problema</div>
+        <div class="ad-headline">¿Sabes cuándo fue la última vez que lavaron el tanque de tu conjunto?</div>
+        <div class="ad-body">El agua puede salir clara del grifo y aun así venir de un tanque con sedimentos y bacterias acumulados en el fondo — no se nota a simple vista. En Cali la norma exige lavarlo cada 4 meses en edificios (Circular 4145.0.21.0382 de 2014) y cada 6 en vivienda (Decreto 1575 de 2007), y el administrador es responsable legal directo de que se cumpla. Geli lo hace en un servicio de aprox. 2 horas, certificado ante la Secretaría de Salud de Cali, con informe fotográfico de antes y después.</div>
+        <span class="ad-cta">Escríbenos y agenda tu lavado certificado →</span>
+      </div>
+      <div class="ad-card">
+        <div class="ad-label">Anuncio 2 — Diferencial</div>
+        <div class="ad-headline">Detrás de cada tanque que dejamos limpio en Cali, hay una mujer sosteniendo su hogar.</div>
+        <div class="ad-body">El 80% de nuestro equipo en Geli son mujeres, muchas cabeza de familia en el sur de Colombia. Mismo protocolo certificado ante la Secretaría de Salud de Cali, mismo informe fotográfico de antes y después que cualquier competidor — con un equipo que además le apuesta a la sostenibilidad, en camino a la certificación Huella Verde.</div>
+        <span class="ad-cta">Conoce el servicio y agenda tu lavado →</span>
+      </div>
+      <div class="ad-card">
+        <div class="ad-label">Anuncio 3 — Prueba / evidencia</div>
+        <div class="ad-headline">4.6★ en Google. Así de limpio queda tu tanque con Geli.</div>
+        <div class="ad-body">Vaciado, remoción de sedimentos, desinfección y llenado controlado — en un servicio de aprox. 2 horas con mínima interrupción del agua. Certificado válido ante la Secretaría de Salud de Cali, con evidencia fotográfica del antes y el después.</div>
+        <span class="ad-cta">Cotiza sin compromiso →</span>
+        <div class="ad-note">* Sustituye una cita textual inventada por la calificación real (4.6★, 10 reseñas) — evita fabricar un testimonio con nombre falso.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCIA JTBD -->
+<section id="audiencia" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">Plantilla de contenido</span><h2>Jobs to be Done — solo para este servicio</h2></div>
+    <p class="sec-sub">Framework de investigación de audiencias aplicado únicamente a lavado de tanques (no al resto de servicios de Geli).</p>
+    <table>
+      <thead><tr><th>Perfil</th><th>Trabajo funcional</th><th>Trabajo emocional</th><th>Trabajo social</th></tr></thead>
+      <tbody>
+        <tr><td>Administrador PH</td><td>Cumplir la norma sin exponerse a sanciones ni reclamos</td><td>Sentirse en control, no descubrir el problema tarde</td><td>Ser visto por el consejo como diligente y organizado</td></tr>
+        <tr><td>Propietario / consejo</td><td>Confirmar que el agua que toma su familia es segura</td><td>Tranquilidad, dejar de dudar cada vez que abre la llave</td><td>Sentir que vive en un conjunto bien administrado</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- HOOKS -->
+<section id="hooks">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">Generador de hooks</span><h2>5 ángulos psicológicos aplicados a tanques</h2></div>
+    <div class="hook-grid">
+      <div class="hook"><div class="principio">Behavioral Insight</div><p>"Por qué la mayoría de la gente en Cali confía en que el agua 'se ve limpia' — y por qué eso no significa nada"</p></div>
+      <div class="hook"><div class="principio">Contrarian Insight</div><p>"Todos dicen que si el agua sale clara está bien. La norma exige lavarlo igual, cada 4 meses en edificios."</p></div>
+      <div class="hook"><div class="principio">Failure Analysis</div><p>"El error que comete la mayoría de administradores de PH con el tanque (y la consecuencia legal que no ven venir)"</p></div>
+      <div class="hook"><div class="principio">Pattern Recognition</div><p>"Después de lavar tanques en conjuntos de Cali, esto es lo que casi siempre encontramos en el fondo"</p></div>
+      <div class="hook"><div class="principio">Timing & Context</div><p>"Si tu conjunto no ha lavado el tanque en los últimos 4 meses, ya está fuera de la norma de Cali"</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARRILLA -->
+<section id="parrilla">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">Content Calendar</span><h2>Parrilla — solo lavado de tanques</h2></div>
+    <p class="sec-sub">Mezcla de pauta paga (Meta Ads) y contenido orgánico (Instagram/TikTok), organizada por etapa del customer journey. Todo restringido a este único servicio, como se pidió.</p>
+
+    <div class="fase0">
+      <h4>Fase 0 — Antes de pautar: activar lo propio</h4>
+      <p>Regla de oro ya acordada con el equipo: explotar primero los 47 clientes activos (ninguno ha recibido oferta sistemática de este servicio) y las bases de datos de administradores que Marlen ya tiene por su contacto bancario. Mensaje directo por WhatsApp usando el Anuncio 1 adaptado a "tú ya eres cliente, aprovecha" — esto no necesita presupuesto de pauta y es la conversión más barata disponible.</p>
+    </div>
+
+    <div class="funnel-block">
+      <div class="funnel-hd"><span class="funnel-dot" style="background:var(--blue);"></span><h4>Awareness — instalar la duda</h4></div>
+      <div class="content-grid">
+        <div class="card"><div class="top"><span class="chtag organico">Orgánico</span><span class="fmt">Reel</span></div><div class="idea">"Tu tanque puede estar limpio por fuera y sucio por dentro" — mostrando la diferencia entre agua clara y sedimento real en el fondo</div><div class="hookref">Behavioral Insight</div></div>
+        <div class="card"><div class="top"><span class="chtag organico">Orgánico</span><span class="fmt">Carrusel</span></div><div class="idea">"Cada cuánto hay que lavar el tanque en Cali: 4 meses (edificios) vs. 6 meses (vivienda) — la diferencia que casi nadie conoce"</div><div class="hookref">Contrarian Insight</div></div>
+        <div class="card"><div class="top"><span class="chtag pago">Pauta</span><span class="fmt">Meta Ads · imagen</span></div><div class="idea">Anuncio 1 (Problema) — segmentado a administradores y propietarios en el Cuadrante 4 (Ciudad Jardín, Santa Mónica, San Fernando)</div><div class="hookref">Anuncio 1</div></div>
+      </div>
+    </div>
+
+    <div class="funnel-block">
+      <div class="funnel-hd"><span class="funnel-dot" style="background:var(--teal);"></span><h4>Consideración — mostrar evidencia y diferencial</h4></div>
+      <div class="content-grid">
+        <div class="card"><div class="top"><span class="chtag organico">Orgánico</span><span class="fmt">Imagen</span></div><div class="idea">Antes/después real de un tanque lavado por Geli (ya existe en la web — reutilizar y ampliar el formato)</div><div class="hookref">Pattern Recognition</div></div>
+        <div class="card"><div class="top"><span class="chtag organico">Orgánico</span><span class="fmt">Reel</span></div><div class="idea">Protocolo real de lavado de tanques, paso a paso: vaciado → remoción de sedimentos → desinfección → llenado</div><div class="hookref">Failure Analysis</div></div>
+        <div class="card"><div class="top"><span class="chtag pago">Pauta</span><span class="fmt">Meta Ads · carrusel</span></div><div class="idea">Anuncio 2 (Diferencial) — el equipo detrás del servicio, 80% mujeres + camino a Huella Verde</div><div class="hookref">Anuncio 2</div></div>
+      </div>
+    </div>
+
+    <div class="funnel-block">
+      <div class="funnel-hd"><span class="funnel-dot" style="background:var(--green-dark);"></span><h4>Conversión — cerrar sin fricción</h4></div>
+      <div class="content-grid">
+        <div class="card"><div class="top"><span class="chtag pago">Pauta</span><span class="fmt">Meta Ads · imagen</span></div><div class="idea">Anuncio 3 (Prueba) con el sello 4.6★ Google — CTA directo a WhatsApp con presupuesto sin cargos ocultos</div><div class="hookref">Anuncio 3</div></div>
+        <div class="card"><div class="top"><span class="chtag organico">Orgánico</span><span class="fmt">Story + sticker WhatsApp</span></div><div class="idea">"¿Tu conjunto ya cumplió la norma este semestre?" con botón directo de agendar</div><div class="hookref">Timing & Context</div></div>
+        <div class="card"><div class="top"><span class="chtag pago">Pauta</span><span class="fmt">Meta Ads · retargeting</span></div><div class="idea">Retargeting a quienes vieron el Reel de protocolo o el antes/después, con oferta de agendamiento esta semana</div><div class="hookref">Timing & Context</div></div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      ⚠️ Pendiente real para que esta parrilla funcione al 100%: conseguir 3-5 testimonios con nombre y foto específicamente sobre lavado de tanques (hoy no existen) y confirmar si Geli entrega o no análisis de laboratorio junto al certificado — ambos datos cambian qué tan fuerte puede ser el Anuncio 3 y si vale la pena competir también en ese terreno con Siamco/Tank Care/Palmera Junior.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Geli S.A.S. · Cali · Investigación enfocada exclusivamente en lavado de tanques · Modo alternativo (sin Chrome interactivo)</p>
+  </div>
+</footer>
+
+</body>
+</html>
